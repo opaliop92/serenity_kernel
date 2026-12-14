@@ -61,9 +61,9 @@ jobs:
 
       - name: Build stock GKI kernel Image
         env:
-          KERNEL_DIR: ${{ GITHUB_WORKSPACE }}/common
-          CLANG_DIR: ${{ GITHUB_WORKSPACE }}/clang
-          OUT_DIR: ${{ GITHUB_WORKSPACE }}/out
+          KERNEL_DIR: ${{ github.workspace }}/common
+          CLANG_DIR: ${{ github.workspace }}/clang
+          OUT_DIR: ${{ github.workspace }}/out
           LTO_MODE: ${{ inputs.lto_mode }}
           LOCALVERSION: ${{ inputs.localversion }}
         run: |
