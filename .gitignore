@@ -1,0 +1,6 @@
+common/
+clang/
+out/
+dist/
+*.img
+*.tar.gz

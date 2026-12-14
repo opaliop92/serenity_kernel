@@ -1,0 +1,91 @@
+name: Build POCO C71 (serenity) Stock GKI Kernel 5.15.194
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_ref:
+        description: 'AOSP kernel/common tag or branch'
+        required: true
+        default: 'android13-5.15.194_r00'
+        type: string
+      lto_mode:
+        description: 'LTO mode (full = exact stock, thin = faster build)'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - thin
+      localversion:
+        description: 'Kernel LOCALVERSION suffix'
+        required: true
+        default: '-android13-8'
+        type: string
+
+jobs:
+  build-kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+          df -h
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential cpio curl device-tree-compiler dwarves \
+            flex git libelf-dev libssl-dev lz4 python3 rsync tar xz-utils zstd
+
+      - name: Download AOSP Clang 14.0.7 (r450784e)
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/clang"
+          curl -fsSL \
+            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-kernel-build-2022/clang-r450784e.tar.gz" \
+            -o /tmp/clang-r450784e.tar.gz
+          tar -xzf /tmp/clang-r450784e.tar.gz -C "${GITHUB_WORKSPACE}/clang"
+          rm -f /tmp/clang-r450784e.tar.gz
+          "${GITHUB_WORKSPACE}/clang/bin/clang" --version
+
+      - name: Clone AOSP android13-5.15 kernel source
+        run: |
+          git clone --depth=1 --branch "${{ inputs.kernel_ref }}" \
+            https://android.googlesource.com/kernel/common \
+            "${GITHUB_WORKSPACE}/common"
+
+      - name: Build stock GKI kernel Image
+        env:
+          KERNEL_DIR: ${{ GITHUB_WORKSPACE }}/common
+          CLANG_DIR: ${{ GITHUB_WORKSPACE }}/clang
+          OUT_DIR: ${{ GITHUB_WORKSPACE }}/out
+          LTO_MODE: ${{ inputs.lto_mode }}
+          LOCALVERSION: ${{ inputs.localversion }}
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Verify built Image
+        run: |
+          ls -lh out/arch/arm64/boot/Image
+          file out/arch/arm64/boot/Image
+          strings out/arch/arm64/boot/Image | grep -m1 "Linux version" || true
+          mkdir -p dist
+          cp out/arch/arm64/boot/Image dist/Image
+          cp out/.config dist/kernel.config
+          cp out/Module.symvers dist/Module.symvers
+          cp out/System.map dist/System.map
+          sha256sum dist/Image > dist/Image.sha256
+          cat dist/Image.sha256
+
+      - name: Upload compiled kernel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: serenity-stock-gki-${{ inputs.kernel_ref }}-${{ inputs.lto_mode }}
+          path: dist/
+          retention-days: 30
