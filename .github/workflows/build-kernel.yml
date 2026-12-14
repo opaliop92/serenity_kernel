@@ -75,12 +75,13 @@ jobs:
         run: |
           ls -lh out/arch/arm64/boot/Image
           file out/arch/arm64/boot/Image
-          strings out/arch/arm64/boot/Image | grep -m1 "Linux version" || true
+          strings out/arch/arm64/boot/Image | grep -m1 "Linux version 5\." || true
           mkdir -p dist
           cp out/arch/arm64/boot/Image dist/Image
           cp out/.config dist/kernel.config
-          cp out/Module.symvers dist/Module.symvers
-          cp out/System.map dist/System.map
+          [ -f out/vmlinux.symvers ] && cp out/vmlinux.symvers dist/vmlinux.symvers || true
+          [ -f out/Module.symvers ] && cp out/Module.symvers dist/Module.symvers || true
+          [ -f out/System.map ] && cp out/System.map dist/System.map || true
           sha256sum dist/Image > dist/Image.sha256
           cat dist/Image.sha256
 
