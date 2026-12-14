@@ -9,13 +9,13 @@ on:
         default: 'android13-5.15.194_r00'
         type: string
       lto_mode:
-        description: 'LTO mode (full = exact stock, thin = faster build)'
+        description: 'LTO mode (thin = recommended for GitHub 16GB RAM, full = needs swap & slower)'
         required: true
-        default: 'full'
+        default: 'thin'
         type: choice
         options:
-          - full
           - thin
+          - full
       localversion:
         description: 'Kernel LOCALVERSION suffix'
         required: true
@@ -34,6 +34,11 @@ jobs:
       - name: Free disk space on runner
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
           df -h
 
       - name: Install build dependencies
