@@ -45,7 +45,13 @@ echo "==> Adjusting KMI and LTO config options..."
   --set-str CONFIG_UNUSED_KSYMS_WHITELIST "" \
   --disable CONFIG_LOCALVERSION_AUTO
 
-if [ "${LTO_MODE}" = "thin" ]; then
+if [ "${LTO_MODE}" = "none" ]; then
+  "${KERNEL_DIR}/scripts/config" --file "${OUT_DIR}/.config" \
+    --disable CONFIG_LTO_CLANG \
+    --disable CONFIG_LTO_CLANG_FULL \
+    --disable CONFIG_LTO_CLANG_THIN \
+    --enable CONFIG_LTO_NONE
+elif [ "${LTO_MODE}" = "thin" ]; then
   "${KERNEL_DIR}/scripts/config" --file "${OUT_DIR}/.config" \
     --enable CONFIG_LTO_CLANG \
     --disable CONFIG_LTO_CLANG_FULL \

@@ -3,4 +3,5 @@ clang/
 out/
 dist/
 *.img
+*.zip
 *.tar.gz
