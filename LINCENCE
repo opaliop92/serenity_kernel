@@ -1,0 +1,48 @@
+GNU GENERAL PUBLIC LICENSE
+Version 2, June 1991
+
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+
+Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.
+
+Preamble
+
+The licenses for most software are designed to take away your freedom to share and change it. By contrast, the GNU General Public License is intended to guarantee your freedom to share and change free software--to make sure the software is free for all its users.
+
+This General Public License applies to most of the Free Software Foundation's software and to any other program whose authors commit to using it.
+
+(Some other Free Software Foundation software is covered by the GNU Lesser General Public License instead.)
+
+0. This License applies to any program or other work which contains a notice placed by the copyright holder saying it may be distributed under the terms of this General Public License.
+
+The "Program", below, refers to any such program or work, and a "work based on the Program" means either the Program or any derivative work under copyright law:
+
+Each licensee is addressed as "you".
+
+Activities other than copying, distribution and modification are not covered by this License; activities such as interfacing with the Program or making use of the Program in a way not otherwise restricted by copyright are exempt.
+
+1. You may copy and distribute verbatim copies of the Program's source code under the terms of Section 1 above, and you may charge any fee you wish for distribution.
+
+2. You may modify your copy or copies of the Program or its derivative works under the terms of Section 3 below, provided you keep intact all notices that refer to both the Program and your derived works.
+
+3. You may copy and distribute the Program (or a work based on it) in object code or executable form under the terms of Sections 1 and 2 above, provided that you also do one of the following:
+     a. Accompany it with the complete corresponding machine-readable source code, which must be distributed under the terms of Sections 1 and 2 above on the same medium used for the Program; or
+     b. Accompany it with a written offer valid for at least three years to give any third party, for a charge no more than your cost of physically performing the source distribution, a copy of the corresponding source code; or
+     c. Accompany it with the information you received as to the offer to distribute corresponding source code.
+
+4. If you distribute any portion of the Program, you must retain all notices containing the copyright (or other proprietary notice) and the version number of the Program.
+
+5. This License does not grant you any rights under any copyright proprietorship claim or on any technology that might be used by the Program.
+
+6. FORWARDING.
+
+   You may send advertisements for the Program throughout the world provided that you include a complete and accurate list of all advertising charges for such sending, such list to contain the addresses and names of all recipients for whom the advertisement is intended.
+
+7. The offer to distribute source code under Paragraph 3(b) above shall expire after three years unless extended by written notice from you.
+
+8. This License shall terminate automatically if you violate any of the terms of this License. You are not to attempt to interpret this termination in any way other than as a strict failure of the conditions.
+
+9. The licensing of patent claims contained in the Program shall not be construed to grant additional patent licenses to any party that does not own the Program or has not received express permission from the copyright holder to use the Program in such claims.
+
+END OF TERMS AND CONDITIONS
